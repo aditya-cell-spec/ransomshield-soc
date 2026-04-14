@@ -1,0 +1,27 @@
+{
+  "overview": "A comprehensive AI-powered ransomware detection and response monitoring dashboard. Features real-time threat visualization, Shannon Entropy Analysis, ML behavioral scoring, AI-driven deception console with LLM integration, attack stalling Golden Hour timer, forensic analysis charts, automated response tracking, zero-day threat intelligence, and searchable telemetry logs — all in a dark SOC-style interface with 4-second auto-refresh.",
+  "features": [
+    "Multi-layer AI detection: Shannon Entropy, ML behavioral scoring, LSTM sequential pattern detection",
+    "Real-time overview dashboard with live entropy charts and threat counters",
+    "AI Deception Console with LLM-powered attacker negotiation and digital tarpitting",
+    "Forensic Analysis page with entropy spike timelines, attack phase Gantt chart, file activity heatmap",
+    "Threat Intelligence page with anomaly scoring, zero-day detection, API call classification",
+    "Response Center with Golden Hour stalling timer, admin action checklist, network isolation toggle",
+    "Searchable and filterable Telemetry Logs with pagination",
+    "Motoko backend for telemetry storage, metrics, chat logs, and response action tracking",
+    "HTTP outcalls to Ollama LLM for AI-generated deception responses",
+    "Dark SOC theme with neon green/red accents, monospace fonts, 4-second auto-refresh"
+  ],
+  "category": "security",
+  "tags": [
+    "ransomware",
+    "cybersecurity",
+    "soc-dashboard",
+    "ai-detection",
+    "forensics",
+    "telemetry",
+    "real-time-monitoring",
+    "threat-intelligence"
+  ],
+  "last_updated": "2026-04-13T08:14:14.238Z"
+}

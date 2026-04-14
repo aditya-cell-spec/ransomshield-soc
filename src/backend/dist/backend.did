@@ -1,0 +1,129 @@
+type ZeroDayDetectionStatus = 
+ record {
+   confidence: nat;
+   detected: bool;
+   pattern_type: text;
+ };
+type Timestamp = int;
+type ThreatCategory = 
+ record {
+   category: text;
+   count: nat;
+ };
+type TelemetryEvent = 
+ record {
+   details: text;
+   entity_name: text;
+   event_type: text;
+   id: EventId;
+   severity: text;
+   status: text;
+   timestamp: Timestamp;
+ };
+type SystemHealth = 
+ record {
+   alert_count: nat;
+   cpu_percent: nat;
+   disk_percent: nat;
+   entropy_current: nat;
+   memory_percent: nat;
+   ml_score: nat;
+   status: text;
+   threat_count: nat;
+ };
+type ResponseAction = 
+ record {
+   action_type: text;
+   id: ActionId;
+   status: text;
+   target: text;
+   timestamp: Timestamp;
+ };
+type MessageId = nat;
+type LSTMDetectionStatus = 
+ record {
+   confidence: nat;
+   sequence_length: nat;
+   stealth_detected: bool;
+ };
+type GoldenHourState = 
+ record {
+   attack_start_time: Timestamp;
+   stalling_percentage: nat;
+   stalling_start_time: Timestamp;
+ };
+type EventId = nat;
+type EntropySpike = 
+ record {
+   file_path: text;
+   spike_value: nat;
+   timestamp: Timestamp;
+ };
+type EntropyReading = 
+ record {
+   timestamp: Timestamp;
+   value: nat;
+ };
+type ChatMessage = 
+ record {
+   content: text;
+   id: MessageId;
+   latency_ms: nat;
+   sender: text;
+   timestamp: Timestamp;
+ };
+type AttackProgressMetrics = 
+ record {
+   data_protected_percent: nat;
+   detection_latency_ms: nat;
+   stalling_duration_mins: nat;
+ };
+type AttackPhase = 
+ record {
+   duration_seconds: nat;
+   phase: text;
+   start_time: Timestamp;
+   status: text;
+ };
+type ApiCallClassification = 
+ record {
+   api_name: text;
+   call_count: nat;
+   classification: text;
+ };
+type AlertSummary = 
+ record {
+   critical: nat;
+   high: nat;
+   low: nat;
+   medium: nat;
+ };
+type ActionId = nat;
+service : {
+  addChatMessage: (sender: text, content: text, latency_ms: nat) -> (nat);
+  getAlertSummary: () -> (AlertSummary) query;
+  getApiCallClassifications: () -> (vec ApiCallClassification) query;
+  getAttackPhases: () -> (vec AttackPhase) query;
+  getAttackProgressMetrics: () -> (AttackProgressMetrics) query;
+  getBehavioralAnomalyScore: () -> (nat) query;
+  getChatMessages: (limit: nat) -> (vec ChatMessage) query;
+  getEntropyHistory: (limit: nat) -> (vec EntropyReading) query;
+  getEntropySpikes: (hours: nat) -> (vec EntropySpike) query;
+  getGoldenHourState: () -> (GoldenHourState) query;
+  getLSTMDetectionStatus: () -> (LSTMDetectionStatus) query;
+  getNetworkIsolationStatus: () -> (bool) query;
+  getResponseActions: (limit: nat) -> (vec ResponseAction) query;
+  getSystemHealth: () -> (SystemHealth) query;
+  getTelemetryCount: (filter_type: opt text) -> (nat) query;
+  getTelemetryEvents: (limit: nat, offset: nat, filter_type: opt text) ->
+   (vec TelemetryEvent) query;
+  getThreatCategories: () -> (vec ThreatCategory) query;
+  getZeroDayDetectionStatus: () -> (ZeroDayDetectionStatus) query;
+  logTelemetryEvent: (event_type: text, entity_name: text, status: text,
+   details: text, severity: text) -> (nat);
+  recordResponseAction: (action_type: text, target: text, status: text) ->
+   (nat);
+  sendDeceptionResponse: (attacker_message: text) -> (text);
+  toggleNetworkIsolation: () -> (bool);
+  updateSystemMetrics: () -> ();
+}

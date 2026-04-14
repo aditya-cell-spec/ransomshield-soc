@@ -1,0 +1,81 @@
+// Version: 1.0.0
+type ActionId__234484010 = Nat;
+type ChatMessage__503454972 =
+  {
+    content : Text;
+    id : MessageId__291319400;
+    latency_ms : Nat;
+    sender : Text;
+    timestamp : Timestamp__301639476
+  };
+type EntropyReading__838759133 =
+  {timestamp : Timestamp__301639476; value : Nat};
+type EventId__361868567 = Nat;
+type GoldenHourState__761069312 =
+  {
+    attack_start_time : Timestamp__301639476;
+    stalling_percentage : Nat;
+    stalling_start_time : Timestamp__301639476
+  };
+type MessageId__291319400 = Nat;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type ResponseAction__70947146 =
+  {
+    action_type : Text;
+    id : ActionId__234484010;
+    status : Text;
+    target : Text;
+    timestamp : Timestamp__301639476
+  };
+type TelemetryEvent__933073971 =
+  {
+    details : Text;
+    entity_name : Text;
+    event_type : Text;
+    id : EventId__361868567;
+    severity : Text;
+    status : Text;
+    timestamp : Timestamp__301639476
+  };
+type Timestamp__301639476 = Int;
+actor {
+  stable alertCount : {var value : Nat};
+  stable attackStartTime : {var value : Timestamp__301639476};
+  stable chatMessages :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ChatMessage__503454972]];
+      var elementIndex : Nat__490723111
+    };
+  stable cpuPercent : {var value : Nat};
+  stable diskPercent : {var value : Nat};
+  stable entropyHistory :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?EntropyReading__838759133]];
+      var elementIndex : Nat__490723111
+    };
+  stable entropyValue : {var value : Nat};
+  stable goldenHourState : {var value : GoldenHourState__761069312};
+  stable healthStatus : {var value : Text};
+  stable memoryPercent : {var value : Nat};
+  stable mlScore : {var value : Nat};
+  stable networkIsolated : {var value : Bool};
+  stable nextActionId : {var value : Nat};
+  stable nextMessageId : {var value : Nat};
+  stable nextTelemetryId : {var value : Nat};
+  stable responseActions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ResponseAction__70947146]];
+      var elementIndex : Nat__490723111
+    };
+  stable telemetryEvents :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?TelemetryEvent__933073971]];
+      var elementIndex : Nat__490723111
+    };
+  stable threatCount : {var value : Nat}
+};
